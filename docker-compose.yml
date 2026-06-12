@@ -1,0 +1,15 @@
+services:
+  notebook:
+    build: .
+    container_name: Jupyter_cont
+    ports: 
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/workspace/notebooks
+      - ./data:/workspace/data
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 100M
+    restart: unless-stopped  
